@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073744">
+  <meta name="robots" content="index, follow">
+
+  <title>Isthmia.gr | Διαμονή κοντά στον Ισθμό της Κορίνθου</title>
+  <meta name="description" content="Isthmus Filoxenia και Isthmus Cuddly Nest στην Ισθμία. Διαμονή κοντά στον Ισθμό της Κορίνθου με απευθείας κρατήσεις σε προνομιακές τιμές.">
+  <link rel="canonical" href="https://www.isthmia.gr/">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Isthmia.gr">
+  <meta property="og:title" content="Isthmia.gr | Διαμονή κοντά στον Ισθμό της Κορίνθου">
+  <meta property="og:description" content="Δύο φιλόξενα καταλύματα, λίγα λεπτά από τον Ισθμό της Κορίνθου.">
+  <meta property="og:url" content="https://www.isthmia.gr/">
+  <meta property="og:image" content="https://www.isthmia.gr/isthmos.jpg">
+  <meta property="og:locale" content="el_GR">
+
+  <style>
+    :root {
+      --navy: #073744;
+      --deep: #031f29;
+      --gold: #f5c45b;
+      --white: #ffffff;
+      --whatsapp: #79e3a3;
+      --viber: #7360f2;
+      --telegram: #229ed9;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--white);
+      background: var(--deep);
+    }
+
+    a { color: inherit; }
+    [data-lang] { display: none; }
+
+    html[lang="el"] [data-lang="el"],
+    html[lang="en"] [data-lang="en"],
+    html[lang="de"] [data-lang="de"],
+    html[lang="fr"] [data-lang="fr"],
+    html[lang="it"] [data-lang="it"],
+    html[lang="es"] [data-lang="es"] {
+      display: revert;
+    }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px clamp(14px, 3vw, 48px);
+      background: rgba(3, 37, 48, 0.94);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 50%;
+      color: var(--gold);
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .nav a {
+      padding: 7px 9px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible,
+    .nav a.active {
+      color: var(--navy);
+      background: var(--gold);
+      outline: none;
+    }
+
+    .language-menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 3px;
+      flex: 0 0 auto;
+      padding: 3px;
+      border: 1px solid rgba(255,255,255,0.30);
+      border-radius: 14px;
+    }
+
+    .language-menu button {
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 7px;
+      color: var(--white);
+      background: transparent;
+      font: 700 0.72rem Arial, Helvetica, sans-serif;
+      cursor: pointer;
+    }
+
+    .language-menu button:hover,
+    .language-menu button:focus-visible,
+    .language-menu button.active {
+      color: var(--navy);
+      background: var(--white);
+      outline: none;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: center;
+      min-height: 100svh;
+      padding: 145px 0 75px;
+      background: url("isthmos.jpg") center center / cover no-repeat;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(2,27,36,0.93), rgba(2,27,36,0.50) 68%, rgba(2,27,36,0.24)),
+        linear-gradient(0deg, rgba(2,27,36,0.32), transparent 45%);
+    }
+
+    .hero-content {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    h1 {
+      max-width: 930px;
+      margin: 0 0 22px;
+      font-size: clamp(3rem, 8vw, 6.35rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+    }
+
+    .lead {
+      max-width: 800px;
+      margin: 0;
+      font-size: clamp(1.08rem, 2vw, 1.42rem);
+      line-height: 1.68;
+    }
+
+    .booking-box {
+      max-width: 850px;
+      margin-top: 30px;
+      padding: clamp(21px, 4vw, 30px);
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 23px;
+      background: rgba(3,31,41,0.84);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.30);
+      backdrop-filter: blur(10px);
+    }
+
+    .booking-box h2 {
+      margin: 0 0 13px;
+      color: var(--gold);
+      font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+      line-height: 1.12;
+    }
+
+    .booking-box p {
+      max-width: 760px;
+      margin: 0;
+      color: rgba(255,255,255,0.94);
+      font-size: 1.03rem;
+      line-height: 1.65;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 22px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 51px;
+      padding: 12px 21px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 900;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      outline: 2px solid rgba(255,255,255,0.75);
+      outline-offset: 2px;
+    }
+
+    .phone { color: var(--navy); background: var(--gold); }
+    .whatsapp { color: #06402e; background: var(--whatsapp); }
+    .viber { color: var(--white); background: var(--viber); }
+    .telegram { color: var(--white); background: var(--telegram); }
+
+    .site-footer {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 15px 18px;
+      text-align: center;
+      color: rgba(255,255,255,0.78);
+      background: rgba(3,31,41,0.50);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 1050px) {
+      .topbar { position: absolute; align-items: flex-start; }
+      .header-tools { align-items: flex-end; flex-direction: column; }
+      .nav { max-width: 760px; }
+    }
+
+    @media (max-width: 700px) {
+      .topbar { padding: 10px; }
+      .brand-name { display: none; }
+      .nav a { padding: 5px 6px; font-size: 0.66rem; }
+      .language-menu button { padding: 5px; font-size: 0.62rem; }
+      .hero { padding-top: 190px; }
+      .contact-buttons .button { width: 100%; }
+      .site-footer { position: static; margin-top: 38px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Isthmia.gr αρχική σελίδα">
+      <span class="brand-mark">Ι</span>
+      <span class="brand-name">ISTHMIA.GR</span>
+    </a>
+
+    <div class="header-tools">
+      <nav class="nav" aria-label="Κύρια πλοήγηση">
+        <a class="active" href="/">
+          <span data-lang="el">Αρχική</span><span data-lang="en">Home</span><span data-lang="de">Startseite</span><span data-lang="fr">Accueil</span><span data-lang="it">Home</span><span data-lang="es">Inicio</span>
+        </a>
+        <a href="accommodations.html">
+          <span data-lang="el">Καταλύματα</span><span data-lang="en">Accommodations</span><span data-lang="de">Unterkünfte</span><span data-lang="fr">Hébergements</span><span data-lang="it">Alloggi</span><span data-lang="es">Alojamientos</span>
+        </a>
+        <a href="canal-cruise.html">
+          <span data-lang="el">Διάπλους</span><span data-lang="en">Canal crossing</span><span data-lang="de">Kanalfahrt</span><span data-lang="fr">Traversée du canal</span><span data-lang="it">Traversata del canale</span><span data-lang="es">Travesía del canal</span>
+        </a>
+        <a href="local-guide.html">
+          <span data-lang="el">Μέρη Ενδιαφέροντος</span><span data-lang="en">Places of interest</span><span data-lang="de">Sehenswürdigkeiten</span><span data-lang="fr">Lieux à visiter</span><span data-lang="it">Luoghi d’interesse</span><span data-lang="es">Lugares de interés</span>
+        </a>
+        <a href="tastes.html">
+          <span data-lang="el">Γεύσεις</span><span data-lang="en">Food</span><span data-lang="de">Kulinarik</span><span data-lang="fr">Saveurs</span><span data-lang="it">Sapori</span><span data-lang="es">Sabores</span>
+        </a>
+        <a href="useful.html">
+          <span data-lang="el">Χρήσιμα</span><span data-lang="en">Useful</span><span data-lang="de">Nützliches</span><span data-lang="fr">Informations utiles</span><span data-lang="it">Informazioni utili</span><span data-lang="es">Información útil</span>
+        </a>
+      </nav>
+
+      <div class="language-menu" aria-label="Επιλογή γλώσσας">
+        <button type="button" class="active" data-language="el">🇬🇷 ΕΛ</button>
+        <button type="button" data-language="en">🇬🇧 EN</button>
+        <button type="button" data-language="de">🇩🇪 DE</button>
+        <button type="button" data-language="fr">🇫🇷 FR</button>
+        <button type="button" data-language="it">🇮🇹 IT</button>
+        <button type="button" data-language="es">🇪🇸 ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-content">
+      <h1 data-lang="el">Μείνετε στην καρδιά της Ισθμίας</h1>
+      <h1 data-lang="en">Stay in the heart of Isthmia</h1>
+      <h1 data-lang="de">Übernachten Sie im Herzen von Isthmia</h1>
+      <h1 data-lang="fr">Séjournez au cœur d’Isthmia</h1>
+      <h1 data-lang="it">Soggiornate nel cuore di Isthmia</h1>
+      <h1 data-lang="es">Alójese en el corazón de Isthmia</h1>
+
+      <p class="lead" data-lang="el">Δύο φιλόξενα καταλύματα, λίγα λεπτά από τον Ισθμό της Κορίνθου. Η ιδανική αφετηρία για να γνωρίσετε την Κορινθία και την Πελοπόννησο.</p>
+      <p class="lead" data-lang="en">Two welcoming accommodations, just minutes from the Corinth Canal. The ideal starting point for exploring Corinthia and the Peloponnese.</p>
+      <p class="lead" data-lang="de">Zwei einladende Unterkünfte, nur wenige Minuten vom Kanal von Korinth entfernt. Der ideale Ausgangspunkt, um Korinthia und den Peloponnes zu entdecken.</p>
+      <p class="lead" data-lang="fr">Deux hébergements accueillants, à quelques minutes du canal de Corinthe. Le point de départ idéal pour découvrir la Corinthie et le Péloponnèse.</p>
+      <p class="lead" data-lang="it">Due alloggi accoglienti, a pochi minuti dal Canale di Corinto. Il punto di partenza ideale per scoprire la Corinzia e il Peloponneso.</p>
+      <p class="lead" data-lang="es">Dos alojamientos acogedores, a pocos minutos del Canal de Corinto. El punto de partida ideal para descubrir Corintia y el Peloponeso.</p>
+
+      <section class="booking-box" aria-label="Απευθείας κρατήσεις">
+        <h2 data-lang="el">Απευθείας κρατήσεις σε προνομιακές τιμές</h2>
+        <h2 data-lang="en">Direct bookings at preferential rates</h2>
+        <h2 data-lang="de">Direktbuchungen zu Vorzugspreisen</h2>
+        <h2 data-lang="fr">Réservations directes à tarifs préférentiels</h2>
+        <h2 data-lang="it">Prenotazioni dirette a tariffe vantaggiose</h2>
+        <h2 data-lang="es">Reservas directas a precios preferentes</h2>
+
+        <p data-lang="el">Δεχόμαστε απευθείας κρατήσεις εκτός Booking.com και Airbnb, με ιδιαίτερα ανταγωνιστικές τιμές. Επικοινωνήστε μαζί μας για την καλύτερη δυνατή προσφορά.</p>
+        <p data-lang="en">We accept direct bookings outside Booking.com and Airbnb at highly competitive rates. Contact us for the best available offer.</p>
+        <p data-lang="de">Wir akzeptieren Direktbuchungen außerhalb von Booking.com und Airbnb zu wettbewerbsfähigen Preisen. Kontaktieren Sie uns für unser bestes Angebot.</p>
+        <p data-lang="fr">Nous acceptons les réservations directes en dehors de Booking.com et Airbnb, à des tarifs très compétitifs. Contactez-nous pour notre meilleure offre.</p>
+        <p data-lang="it">Accettiamo prenotazioni dirette al di fuori di Booking.com e Airbnb, a tariffe molto competitive. Contattateci per la nostra migliore offerta.</p>
+        <p data-lang="es">Aceptamos reservas directas fuera de Booking.com y Airbnb, con tarifas muy competitivas. Contáctenos para nuestra mejor oferta.</p>
+
+        <div class="contact-buttons">
+          <a class="button phone" href="tel:+306906854686">📞 +30 690 685 4686</a>
+          <a class="button whatsapp" href="https://wa.me/306906854686" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="button viber" href="https://viber.me/306906854686" target="_blank" rel="noopener noreferrer">Viber</a>
+          <a class="button telegram" href="https://t.me/+306906854686" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">© <span id="year"></span> Isthmia.gr • Isthmus Filoxenia • Isthmus Cuddly Nest</footer>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const languageButtons = document.querySelectorAll("[data-language]");
+
+    function setLanguage(language) {
+      html.lang = language;
+      localStorage.setItem("isthmia-language", language);
+      languageButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.language === language);
+      });
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    setLanguage(localStorage.getItem("isthmia-language") || "el");
+  </script>
+</body>
+</html>
