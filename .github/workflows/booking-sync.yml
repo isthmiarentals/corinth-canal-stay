@@ -1,0 +1,47 @@
+name: Booking Calendar Sync
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-calendars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Test Booking calendars
+        env:
+          FILOXENIA: ${{ secrets.BOOKING_FILOXENIA_ICAL }}
+          CUDDLY_NEST: ${{ secrets.BOOKING_CUDDLY_NEST_ICAL }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import urllib.request
+          import sys
+
+          failed = False
+
+          for name, key in [
+              ("Isthmus Filoxenia", "FILOXENIA"),
+              ("Isthmus Cuddly Nest", "CUDDLY_NEST")
+          ]:
+              try:
+                  url = os.environ[key]
+                  if not url.startswith("https://ical.booking.com/"):
+                      raise ValueError()
+                  with urllib.request.urlopen(url, timeout=30) as response:
+                      data = response.read().decode("utf-8-sig")
+                  if not data.strip().startswith("BEGIN:VCALENDAR"):
+                      raise ValueError()
+                  if not data.strip().endswith("END:VCALENDAR"):
+                      raise ValueError()
+                  print(f"{name}: CONNECTION OK")
+              except Exception:
+                  print(f"{name}: CONNECTION FAILED")
+                  failed = True
+
+          sys.exit(1 if failed else 0)
+          PY
