@@ -2,46 +2,96 @@ name: Booking Calendar Sync
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: booking-calendar-sync
+  cancel-in-progress: false
 
 jobs:
-  test-calendars:
+  sync-calendars:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
-      - name: Test Booking calendars
+      - uses: actions/checkout@v4
+
+      - name: Install calendar parser
+        run: pip install icalendar
+
+      - name: Sync Booking calendars
         env:
           FILOXENIA: ${{ secrets.BOOKING_FILOXENIA_ICAL }}
           CUDDLY_NEST: ${{ secrets.BOOKING_CUDDLY_NEST_ICAL }}
         run: |
           python3 - <<'PY'
           import os
+          import json
           import urllib.request
-          import sys
+          from datetime import datetime, timezone, timedelta
+          from icalendar import Calendar
+          from pathlib import Path
 
-          failed = False
+          result = {
+              "updated": datetime.now(timezone.utc).isoformat(),
+              "properties": {}
+          }
 
           for name, key in [
-              ("Isthmus Filoxenia", "FILOXENIA"),
-              ("Isthmus Cuddly Nest", "CUDDLY_NEST")
+              ("isthmus-filoxenia", "FILOXENIA"),
+              ("isthmus-cuddly-nest", "CUDDLY_NEST")
           ]:
               try:
                   url = os.environ[key]
                   if not url.startswith("https://ical.booking.com/"):
                       raise ValueError()
-                  with urllib.request.urlopen(url, timeout=30) as response:
-                      data = response.read().decode("utf-8-sig")
-                  if not data.strip().startswith("BEGIN:VCALENDAR"):
-                      raise ValueError()
-                  if not data.strip().endswith("END:VCALENDAR"):
-                      raise ValueError()
-                  print(f"{name}: CONNECTION OK")
-              except Exception:
-                  print(f"{name}: CONNECTION FAILED")
-                  failed = True
 
-          sys.exit(1 if failed else 0)
+                  with urllib.request.urlopen(url, timeout=30) as response:
+                      calendar = Calendar.from_ical(response.read())
+
+                  blocked = set()
+
+                  for event in calendar.walk("VEVENT"):
+                      start = event.decoded("DTSTART")
+                      end = event.decoded("DTEND")
+
+                      if isinstance(start, datetime):
+                          start = start.date()
+                      if isinstance(end, datetime):
+                          end = end.date()
+
+                      day = start
+                      while day < end:
+                          blocked.add(day.isoformat())
+                          day += timedelta(days=1)
+
+                  result["properties"][name] = {
+                      "unavailable": sorted(blocked)
+                  }
+
+                  print(name + ": SYNC OK")
+
+              except Exception:
+                  raise SystemExit(name + ": SYNC FAILED")
+
+          Path("assets").mkdir(exist_ok=True)
+
+          Path("assets/availability.json").write_text(
+              json.dumps(result, indent=2),
+              encoding="utf-8"
+          )
           PY
+
+      - name: Save availability
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/availability.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Booking availability"
+            git push
+          fi
