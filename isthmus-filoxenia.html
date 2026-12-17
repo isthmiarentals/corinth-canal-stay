@@ -13,7 +13,7 @@
 .nest-thumb{min-width:0;display:block;border-radius:10px;overflow:hidden;border:1px solid #dfece9;background:#f5faf9;color:#063846;text-decoration:none}
 .nest-thumb:focus-visible,.nest-viewer button:focus-visible{outline:3px solid #009b95;outline-offset:3px}
 .nest-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.nest-thumb-label{display:block;padding:6px 8px;font-size:.82rem;line-height:1.25}
+.nest-thumb-label,.nest-viewer figcaption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .nest-viewer{position:fixed;inset:0;width:min(94vw,900px);max-width:94vw;max-height:92vh;max-height:92dvh;margin:auto;padding:14px;border:0;border-radius:16px;background:#082a35;color:#fff;overflow:auto}
 .nest-viewer::backdrop{background:rgba(5,19,25,.82)}
 body:has(.nest-viewer[open]){overflow:hidden}
@@ -22,7 +22,6 @@ body:has(.nest-viewer[open]){overflow:hidden}
 .nest-viewer button:first-child{margin-inline-end:auto}
 .nest-viewer figure{margin:0;text-align:center}
 .nest-viewer img{display:block;width:100%;max-height:70vh;max-height:70dvh;object-fit:contain}
-.nest-viewer figcaption{padding:8px 0 0;font-size:.95rem;overflow-wrap:anywhere}
 @media(max-width:540px){.nest-rooms{grid-template-columns:1fr}.nest-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.nest-viewer{padding:10px}}
 
 .nest-video{margin-top:22px;padding-top:16px;border-top:1px solid #dfece9}
@@ -42,9 +41,9 @@ body:has(.nest-viewer[open]){overflow:hidden}
 <li><span data-lang="el"><strong>Άφιξη:</strong> 16:00–23:00</span><span data-lang="en"><strong>Check-in:</strong> 16:00–23:00</span></li>
 <li><span data-lang="el"><strong>Αναχώρηση:</strong> έως τις 12:00</span><span data-lang="en"><strong>Check-out:</strong> by 12:00</span></li>
 </ul>
-<div class="chips"><span class="chip"><span data-lang="el">Ψυγείο</span><span data-lang="en">Refrigerator</span></span><span class="chip">Wi-Fi</span><span class="chip"><span data-lang="el">Κουζίνα</span><span data-lang="en">Kitchen</span></span><span class="chip"><span data-lang="el">Κλιματισμός</span><span data-lang="en">Air conditioning</span></span><span class="chip">🚗 <span data-lang="el">Ιδιωτικός χώρος parking</span><span data-lang="en">Private parking</span></span><span class="chip">Dolce Gusto</span><span class="chip">Nescafé</span><span class="chip"><span data-lang="el">Βραστήρας</span><span data-lang="en">Kettle</span></span><span class="chip"><span data-lang="el">Τοστιέρα</span><span data-lang="en">Toaster</span></span><span class="chip"><span data-lang="el">Ηλεκτρική κουζίνα</span><span data-lang="en">Electric stove</span></span></div>
+
 <div class="nest-rooms">
-<div class="nest-room"><h3><span data-lang="el">Κουζίνα και παροχές ροφημάτων</span><span data-lang="en">Kitchen and beverage facilities</span></h3><ul><li><span data-lang="el">Μηχανή καφέ Dolce Gusto</span><span data-lang="en">Dolce Gusto coffee machine</span></li><li>Nescafé</li><li><span data-lang="el">Ηλεκτρικός βραστήρας</span><span data-lang="en">Electric kettle</span></li><li><span data-lang="el">Τοστιέρα</span><span data-lang="en">Toaster</span></li><li><span data-lang="el">Ηλεκτρική κουζίνα</span><span data-lang="en">Electric stove</span></li></ul></div>
+<div class="nest-room"><h3><span data-lang="el">Κουζίνα και παροχές ροφημάτων</span><span data-lang="en">Kitchen and beverage facilities</span></h3><ul><li><span data-lang="el">Μηχανή καφέ Dolce Gusto</span><span data-lang="en">Dolce Gusto coffee machine</span></li><li>Nescafé</li><li><span data-lang="el">Ηλεκτρικός βραστήρας</span><span data-lang="en">Electric kettle</span></li><li><span data-lang="el">Ψυγείο</span><span data-lang="en">Refrigerator</span></li><li><span data-lang="el">Τοστιέρα</span><span data-lang="en">Toaster</span></li><li><span data-lang="el">Ηλεκτρική κουζίνα</span><span data-lang="en">Electric stove</span></li></ul></div>
 <div class="nest-room"><h3><span data-lang="el">Υπνοδωμάτια και κρεβάτια</span><span data-lang="en">Bedrooms and beds</span></h3><ul><li><span data-lang="el">1ο υπνοδωμάτιο: 1 διπλό κρεβάτι</span><span data-lang="en">Bedroom 1: 1 double bed</span></li><li><span data-lang="el">2ο υπνοδωμάτιο: 1 διπλό κρεβάτι</span><span data-lang="en">Bedroom 2: 1 double bed</span></li><li><span data-lang="el">3ο υπνοδωμάτιο: 1 μονό κρεβάτι</span><span data-lang="en">Bedroom 3: 1 single bed</span></li></ul></div>
 </div>
 <section class="nest-gallery" aria-labelledby="filoxenia-gallery-title">
