@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -28,18 +29,47 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: main
+          persist-credentials: false
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        id: upload
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: '.'
+
+      - name: Wait for the uploaded artifact to become visible
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          if [[ ! "$PAGES_ARTIFACT_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::The upload did not return a Pages artifact ID."
+            exit 1
+          fi
+
+          endpoint="repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages"
+          for attempt in 1 2 3 4 5 6; do
+            if ids="$(timeout 8s gh api "$endpoint" --jq '.artifacts[] | select(.expired == false) | .id')" &&
+               grep -Fxq -- "$PAGES_ARTIFACT_ID" <<< "$ids"; then
+              echo "Pages artifact is visible for this run."
+              exit 0
+            fi
+            if [[ "$attempt" != 6 ]]; then sleep 5; fi
+          done
+
+          echo "::error::The uploaded Pages artifact did not become visible for this run."
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
