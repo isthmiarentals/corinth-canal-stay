@@ -1,186 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://www.isthmia.gr/isthmus-filoxenia.html">
+<meta name="theme-color" content="#123f3d">
+<title>Isthmus Filoxenia | Isthmia.gr</title><meta name="description" content="Isthmus Filoxenia στην Ισθμία για έως 5 άτομα. Φωτογραφίες, παροχές και ημερολόγιο διαθεσιμότητας.">
 
-<html lang="el"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#063846" name="theme-color"/><title>Isthmus Filoxenia | Διαμονή στα Ίσθμια</title><meta content="Έως 5 άτομα · 75 m² · 2 διπλά και 1 μονό κρεβάτι" name="description"/><link href="https://www.isthmia.gr/isthmus-filoxenia.html" rel="canonical"/><link href="favicon.png" rel="icon"/><meta content="website" property="og:type"/><meta content="Isthmia.gr" property="og:site_name"/><meta content="Isthmus Filoxenia | Διαμονή στα Ίσθμια" property="og:title"/><meta content="Έως 5 άτομα · 75 m² · 2 διπλά και 1 μονό κρεβάτι" property="og:description"/><meta content="https://www.isthmia.gr/isthmus-filoxenia.html" property="og:url"/><link href="assets/styles.css?v=32" rel="stylesheet"/><link href="assets/availability.css" rel="stylesheet"/><style>
-.nest-amenities{grid-column:1/-1;min-width:0}
-.nest-amenities>.card-body{padding:clamp(16px,3vw,27px)}
-.nest-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 24px}
-.nest-room{min-width:0;background:#f5faf9;border:1px solid #dfece9;border-radius:14px;padding:14px 16px}
-.nest-room h3,.nest-gallery h3{margin:0 0 8px;color:#063846}
-.nest-room ul{margin:0;padding-inline-start:1.25rem}
-.nest-room li+li{margin-top:3px}
-.nest-hint{margin:0 0 12px;color:#3b5360}
-.nest-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
-.nest-thumb{min-width:0;display:block;border-radius:10px;overflow:hidden;border:1px solid #dfece9;background:#f5faf9;color:#063846;text-decoration:none}
-.nest-thumb:focus-visible,.nest-viewer button:focus-visible{outline:3px solid #009b95;outline-offset:3px}
-.nest-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.nest-thumb-label,.nest-viewer figcaption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.nest-viewer{position:fixed;inset:0;width:min(94vw,900px);max-width:94vw;max-height:92vh;max-height:92dvh;margin:auto;padding:14px;border:0;border-radius:16px;background:#082a35;color:#fff;overflow:auto}
-.nest-viewer::backdrop{background:rgba(5,19,25,.82)}
-body:has(.nest-viewer[open]){overflow:hidden}
-.nest-viewer .nest-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.nest-viewer button{font:inherit;min-height:44px;padding:6px 11px;border:1px solid #88a6aa;border-radius:8px;background:#123d48;color:#fff;cursor:pointer}
-.nest-viewer button:first-child{margin-inline-end:auto}
-.nest-viewer figure{margin:0;text-align:center}
-.nest-viewer img{display:block;width:100%;max-height:70vh;max-height:70dvh;object-fit:contain}
-@media(max-width:540px){.nest-rooms{grid-template-columns:1fr}.nest-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.nest-viewer{padding:10px}}
-
-.nest-video{margin-top:22px;padding-top:16px;border-top:1px solid #dfece9}
-.nest-video h3{margin:0 0 6px;color:#063846}
-.nest-video p{margin:0 0 10px;color:#3b5360}
-
-.nest-house-rules{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:7px 18px;margin:12px 0 16px;padding:12px 16px;border-inline-start:3px solid #087d77;border-radius:8px;background:#f0f8f6;color:#063846;font-size:.95rem;line-height:1.45}
-.nest-house-rules li{margin:0;padding:0}
-
-.guest-guide,.guest-calendar-anchor{scroll-margin-top:6rem}
-.guest-guide{grid-column:1/-1;min-width:0}
-.guest-guide .card-body{padding:clamp(16px,3vw,27px)}
-.guest-guide h2{margin:0 0 .45rem}
-.guest-guide .guest-intro{margin:0 0 1rem}
-.guest-guide details{border:1px solid #dce8e5;border-radius:12px;background:#f5faf9;margin:.55rem 0}
-.guest-guide summary{display:flex;align-items:center;justify-content:space-between;gap:.8em;min-height:44px;padding:.65rem .85rem;color:#123d43;font-weight:650;cursor:pointer;list-style:none}
-.guest-guide summary::-webkit-details-marker{display:none}
-.guest-guide summary::after{content:"";flex:none;width:.48em;height:.48em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 .2rem .25rem 0}
-.guest-guide details[open] summary::after{transform:rotate(225deg);margin-top:.45rem}
-.guest-guide .guest-answer{padding:0 .85rem .8rem}
-.guest-guide .guest-answer p{margin:0}
-.guest-guide .guest-answer a{color:#245e61;text-decoration:underline;text-underline-offset:.14em}
-.page-hero .guest-guide-entry,.guest-guide .guest-contact{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:.55rem .95rem;text-decoration:none;font-weight:700}
-.page-hero .guest-guide-entry{margin-top:.85rem;color:#123d43;background:#fff}
-.guest-guide .guest-contact{color:#fff;background:#123d43}
-.guest-guide .guest-footer{margin:1rem 0 0}
-.guest-guide :is(summary,a):focus-visible,.guest-guide-entry:focus-visible{outline:3px solid #16839a;outline-offset:3px}
-/* Availability sits beside the property heading, then stacks on narrow screens. */
-.page-hero.property-hero{padding:clamp(22px,4vw,48px) 0}
-.property-hero .property-hero-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,34vw,390px);align-items:center;gap:clamp(14px,3vw,40px)}
-.property-hero .property-hero-copy h1{font-size:clamp(2.15rem,5.7vw,5.4rem);line-height:1.04;overflow-wrap:anywhere}
-.property-hero .property-hero-copy p{font-size:clamp(.95rem,1.42vw,1.08rem)}
-.property-hero .availability{grid-column:auto;width:100%;min-width:0;padding:12px 14px;box-shadow:none;background:#fff;color:var(--ink)}
-.property-hero .availability h2{margin:0 0 .45rem;font-size:clamp(1.05rem,2vw,1.25rem);color:var(--nav)}
-.property-hero .availability .av-layout{grid-template-columns:minmax(0,1fr);gap:8px}
-.property-hero .availability .av-nav{gap:6px;margin-bottom:5px;text-align:center}
-.property-hero .availability .av-nav strong{font-size:.875rem}
-.property-hero .availability .av-nav button{min-width:36px;min-height:34px;padding:2px 8px;border-radius:8px;font-size:1.1rem;line-height:1}
-.property-hero .availability .av-grid{gap:3px}
-.property-hero .availability .av-grid span{padding:2px 0;font-size:.73rem}
-.property-hero .availability .av-grid button{min-height:28px;padding:2px;border-radius:6px;font-size:.85rem}
-.property-hero .availability .av-legend{margin:5px 0 0;font-size:.72rem;color:var(--ink)}
-.property-hero .availability .av-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:5px;min-width:0}
-.property-hero .availability .av-form label{margin:0;font-size:.78rem;min-width:0}
-.property-hero .availability .av-form input{display:block;box-sizing:border-box;min-width:0;min-height:34px;padding:3px 6px}
-.property-hero .availability .av-form .btn{grid-column:1/-1;min-height:34px;margin:0;padding:4px 8px;font-size:.8rem;line-height:1.25}
-.property-hero .availability .av-status,.property-hero .availability .av-note{grid-column:1/-1;margin:0;min-height:0;font-size:.72rem;color:#52666b}
-.property-hero .availability .av-status:empty,.property-hero .availability .av-note:empty{display:none}
-@media (max-width:719px){
- .property-hero .property-hero-layout{grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}
- .property-hero .availability{max-width:390px}
- .property-hero .availability .av-grid button{min-height:32px}
- .property-hero .availability .av-form input{font-size:1rem}
-}
-.property-hero .availability{line-height:1.28}
-.property-hero .availability :is(.av-legend,.av-status,.av-note,.av-form label){line-height:1.25}
-@media (min-width:720px){.property-hero .availability .av-grid button{min-height:26px}}
-#nest-amenities-title{scroll-margin-top:6rem}
-</style>
-<meta property="og:image" content="https://www.isthmia.gr/isthmia-location.jpg"/><meta property="og:image:type" content="image/jpeg"/><meta property="og:image:width" content="1152"/><meta property="og:image:height" content="910"/><meta property="og:image:alt" content="Δορυφορική εικόνα του Ισθμού της Κορίνθου"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://www.isthmia.gr/isthmia-location.jpg"/><meta name="twitter:image:alt" content="Δορυφορική εικόνα του Ισθμού της Κορίνθου"/></head><body><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">Ι</span><span>ISTHMIA.GR</span></a><button aria-expanded="false" aria-label="Άνοιγμα μενού" class="menu-toggle" data-menu-toggle="" type="button">☰</button><div class="nav-wrap" data-menu=""><nav class="nav"><a class="" href="index.html"><span data-lang="el">Αρχική</span><span data-lang="en">Home</span></a><a class="" href="accommodations.html"><span data-lang="el">Καταλύματα</span><span data-lang="en">Stays</span></a><a class="" href="canal-cruise.html"><span data-lang="el">Διάπλους</span><span data-lang="en">Cruises</span></a><a class="" href="local-guide.html"><span data-lang="el">Οδηγός</span><span data-lang="en">Guide</span></a><a class="" href="tastes.html"><span data-lang="el">Γεύσεις</span><span data-lang="en">Food</span></a><a class="" href="useful.html"><span data-lang="el">Χρήσιμα</span><span data-lang="en">Useful</span></a><a class="" href="contact.html"><span data-lang="el">Επικοινωνία</span><span data-lang="en">Contact</span></a></nav><div class="lang"><button data-language="el" type="button">🇬🇷 ΕΛ</button><button data-language="en" type="button">🇬🇧 EN</button></div></div></div></header><section class="page-hero property-hero"><div class="container property-hero-layout"><div class="property-hero-copy"><h1>Isthmus Filoxenia</h1><p><span data-lang="el">Έως 5 άτομα · 75 m² · 2 διπλά και 1 μονό κρεβάτι.</span><span data-lang="en">Up to 5 guests · 75 m² · 2 double beds and 1 single bed.</span></p><a class="guest-guide-entry" href="#nest-amenities-title"><span data-lang="el">Χωρητικότητα και παροχές</span><span data-lang="en">Capacity and amenities</span></a></div><section class="card availability guest-calendar-anchor" id="guest-availability" data-availability="isthmus-filoxenia">Φόρτωση ημερολογίου / Loading calendar…</section></div></section><main class="section"><div class="container grid property-layout">
-<section class="card nest-amenities" aria-labelledby="nest-amenities-title">
-<div class="card-body">
-<h2 id="nest-amenities-title"><span data-lang="el">Χωρητικότητα και παροχές</span><span data-lang="en">Capacity and amenities</span></h2>
-<ul class="nest-house-rules">
-<li><span data-lang="el">Δεν επιτρέπεται το κάπνισμα εντός του καταλύματος.</span><span data-lang="en">No smoking inside the property.</span></li>
-<li><span data-lang="el">Δεν επιτρέπονται τα κατοικίδια.</span><span data-lang="en">Pets are not allowed.</span></li>
-<li><span data-lang="el"><strong>Άφιξη:</strong> 16:00–23:00</span><span data-lang="en"><strong>Check-in:</strong> 16:00–23:00</span></li>
-<li><span data-lang="el"><strong>Αναχώρηση:</strong> έως τις 12:00</span><span data-lang="en"><strong>Check-out:</strong> by 12:00</span></li>
-<li><span data-lang="el"><strong>Παιδιά:</strong> Δεν φιλοξενούμε παιδιά κάτω των 8 ετών.</span><span data-lang="en"><strong>Children:</strong> We do not accommodate children under 8 years old.</span></li>
-</ul>
-
-<div class="nest-rooms">
-<div class="nest-room"><h3><span data-lang="el">Κουζίνα και παροχές ροφημάτων</span><span data-lang="en">Kitchen and beverage facilities</span></h3><ul><li><span data-lang="el">Μηχανή καφέ Dolce Gusto</span><span data-lang="en">Dolce Gusto coffee machine</span></li><li>Nescafé</li><li><span data-lang="el">Ηλεκτρικός βραστήρας</span><span data-lang="en">Electric kettle</span></li><li><span data-lang="el">Ψυγείο</span><span data-lang="en">Refrigerator</span></li><li><span data-lang="el">Τοστιέρα</span><span data-lang="en">Toaster</span></li><li><span data-lang="el">Ηλεκτρική κουζίνα</span><span data-lang="en">Electric stove</span></li></ul></div>
-<div class="nest-room"><h3><span data-lang="el">Υπνοδωμάτια και κρεβάτια</span><span data-lang="en">Bedrooms and beds</span></h3><ul><li><span data-lang="el">1ο υπνοδωμάτιο: 1 διπλό κρεβάτι</span><span data-lang="en">Bedroom 1: 1 double bed</span></li><li><span data-lang="el">2ο υπνοδωμάτιο: 1 διπλό κρεβάτι</span><span data-lang="en">Bedroom 2: 1 double bed</span></li><li><span data-lang="el">3ο υπνοδωμάτιο: 1 μονό κρεβάτι</span><span data-lang="en">Bedroom 3: 1 single bed</span></li></ul></div>
-</div>
-<section class="nest-gallery" aria-labelledby="filoxenia-gallery-title">
-<h3 id="filoxenia-gallery-title"><span data-lang="el">Φωτογραφίες καταλύματος</span><span data-lang="en">Property photos</span></h3>
-<p class="nest-hint"><span data-lang="el">Πατήστε μια φωτογραφία για μεγέθυνση χωρίς να φύγετε από τη σελίδα.</span><span data-lang="en">Select a photo to enlarge it without leaving this page.</span></p>
-<div class="nest-thumbs">
-<a class="nest-thumb" href="images/filoxenia/garden.webp" data-nest-photo data-caption-el="Κήπος και εξωτερικός χώρος" data-caption-en="Garden and outdoor space"><img alt="" decoding="async" loading="lazy" width="1600" height="1200" src="images/filoxenia/garden.webp"/><span class="nest-thumb-label"><span data-lang="el">Κήπος και εξωτερικός χώρος</span><span data-lang="en">Garden and outdoor space</span></span></a>
-<a class="nest-thumb" href="images/filoxenia/kitchen.webp" data-nest-photo data-caption-el="Κουζίνα και τραπεζαρία" data-caption-en="Kitchen and dining area"><img alt="" decoding="async" loading="lazy" width="1600" height="1200" src="images/filoxenia/kitchen.webp"/><span class="nest-thumb-label"><span data-lang="el">Κουζίνα και τραπεζαρία</span><span data-lang="en">Kitchen and dining area</span></span></a>
-<a class="nest-thumb" href="images/filoxenia/bedroom-wood-frame.webp" data-nest-photo data-caption-el="Υπνοδωμάτιο με ξύλινο διπλό κρεβάτι" data-caption-en="Bedroom with a wooden double bed"><img alt="" decoding="async" loading="lazy" width="1024" height="768" src="images/filoxenia/bedroom-wood-frame.webp"/><span class="nest-thumb-label"><span data-lang="el">Υπνοδωμάτιο με ξύλινο διπλό κρεβάτι</span><span data-lang="en">Bedroom with a wooden double bed</span></span></a>
-<a class="nest-thumb" href="images/filoxenia/bedroom-black-frame.webp" data-nest-photo data-caption-el="Δεύτερο υπνοδωμάτιο" data-caption-en="Second bedroom"><img alt="" decoding="async" loading="lazy" width="1024" height="768" src="images/filoxenia/bedroom-black-frame.webp"/><span class="nest-thumb-label"><span data-lang="el">Δεύτερο υπνοδωμάτιο</span><span data-lang="en">Second bedroom</span></span></a>
-<a class="nest-thumb" href="images/filoxenia/living-room.webp" data-nest-photo data-caption-el="Καθιστικό" data-caption-en="Living room"><img alt="" decoding="async" loading="lazy" width="1024" height="683" src="images/filoxenia/living-room.webp"/><span class="nest-thumb-label"><span data-lang="el">Καθιστικό</span><span data-lang="en">Living room</span></span></a>
-<a class="nest-thumb" href="images/filoxenia/terrace.webp" data-nest-photo data-caption-el="Βεράντα με θέα στον κήπο" data-caption-en="Terrace overlooking the garden"><img alt="" decoding="async" loading="lazy" width="1800" height="809" src="images/filoxenia/terrace.webp"/><span class="nest-thumb-label"><span data-lang="el">Βεράντα με θέα στον κήπο</span><span data-lang="en">Terrace overlooking the garden</span></span></a>
-<a class="nest-thumb" href="images/filoxenia/bathroom-shower.webp" data-nest-photo data-caption-el="Μπάνιο και ντους" data-caption-en="Bathroom and shower"><img alt="" decoding="async" loading="lazy" width="809" height="1800" src="images/filoxenia/bathroom-shower.webp"/><span class="nest-thumb-label"><span data-lang="el">Μπάνιο και ντους</span><span data-lang="en">Bathroom and shower</span></span></a>
-<a class="nest-thumb" href="images/filoxenia/bathroom-vanity.webp" data-nest-photo data-caption-el="Νιπτήρας και καθρέφτης" data-caption-en="Washbasin and mirror"><img alt="" decoding="async" loading="lazy" width="1800" height="809" src="images/filoxenia/bathroom-vanity.webp"/><span class="nest-thumb-label"><span data-lang="el">Νιπτήρας και καθρέφτης</span><span data-lang="en">Washbasin and mirror</span></span></a>
-</div>
-</section>
-
-<section class="nest-video" aria-labelledby="isthmus-filoxenia-video-title">
-<h3 id="isthmus-filoxenia-video-title">YouTube</h3>
-<p><span data-lang="el">Δείτε φωτογραφίες και βίντεο του καταλύματος.</span><span data-lang="en">View photos and videos of the property.</span></p>
-<a class="btn btn-dark" href="https://www.youtube.com/watch?v=8Kwv_LWxECs" rel="noopener noreferrer" target="_blank"><span data-lang="el">Βίντεο Isthmus Filoxenia</span><span data-lang="en">Watch the Isthmus Filoxenia video</span></a>
-</section>
-
-</div>
-</section>
-<section class="card guest-guide" id="guest-guide" aria-labelledby="guest-guide-heading">
-<div class="card-body">
-<h2 id="guest-guide-heading"><span data-lang="el">Οδηγός επισκέπτη</span><span data-lang="en">Guest guide</span></h2>
-<p class="guest-intro"><span data-lang="el">Επιλέξτε μια ερώτηση για να δείτε την απάντηση.</span><span data-lang="en">Select a question to see the answer.</span></p>
-  <details id="guest-arrival"><summary><span data-lang="el">Τι ώρα μπορώ να κάνω check-in;</span><span data-lang="en">What time can I check in?</span></summary><div class="guest-answer"><p><span data-lang="el">Η άφιξη γίνεται από τις 16:00 έως τις 23:00. Αν προβλέπετε καθυστέρηση, στείλτε μας μήνυμα.</span><span data-lang="en">Check-in is from 16:00 to 23:00. If you expect to arrive late, please message us.</span></p></div></details>
-  <details id="guest-departure"><summary><span data-lang="el">Τι ώρα είναι το check-out;</span><span data-lang="en">What time is check-out?</span></summary><div class="guest-answer"><p><span data-lang="el">Η αναχώρηση είναι έως τις 12:00.</span><span data-lang="en">Check-out is by 12:00 noon.</span></p></div></details>
-  <details id="guest-parking"><summary><span data-lang="el">Υπάρχει χώρος στάθμευσης;</span><span data-lang="en">Is parking available?</span></summary><div class="guest-answer"><p><span data-lang="el">Ναι, υπάρχει ιδιωτικός χώρος στάθμευσης. Για οδηγίες πρόσβασης, στείλτε μας μήνυμα.</span><span data-lang="en">Yes, private parking is available. Message us for access instructions.</span></p></div></details>
-  <details id="guest-wifi"><summary><span data-lang="el">Πού θα βρω τα στοιχεία του Wi-Fi;</span><span data-lang="en">Where can I find the Wi-Fi details?</span></summary><div class="guest-answer"><p><span data-lang="el">Αν χρειάζεστε τα στοιχεία σύνδεσης, ζητήστε τα από τον οικοδεσπότη.</span><span data-lang="en">If you need the Wi-Fi details, ask your host.</span></p></div></details>
-  <details id="guest-capacity"><summary><span data-lang="el">Πόσα άτομα χωράει το κατάλυμα;</span><span data-lang="en">How many guests can stay?</span></summary><div class="guest-answer"><p><span data-lang="el">Έως 5 άτομα. Υπάρχουν τρία υπνοδωμάτια: δύο με ένα διπλό κρεβάτι το καθένα και ένα με μονό κρεβάτι.</span><span data-lang="en">Up to 5 guests. There are three bedrooms: two with a double bed each and one with a single bed.</span></p></div></details>
-  <details id="guest-kitchen"><summary><span data-lang="el">Τι έχει η κουζίνα;</span><span data-lang="en">What’s in the kitchen?</span></summary><div class="guest-answer"><p><span data-lang="el">Θα βρείτε ψυγείο, ηλεκτρική κουζίνα, τοστιέρα, βραστήρα, καφετιέρα Dolce Gusto και Nescafé.</span><span data-lang="en">The kitchen has a fridge, electric stove, toaster, kettle, Dolce Gusto coffee machine and Nescafé.</span></p></div></details>
-  <details id="guest-children"><summary><span data-lang="el">Από ποια ηλικία φιλοξενείτε παιδιά;</span><span data-lang="en">What is the minimum age for children?</span></summary><div class="guest-answer"><p><span data-lang="el">Δεν φιλοξενούμε παιδιά κάτω των 8 ετών.</span><span data-lang="en">We do not accommodate children under 8 years old.</span></p></div></details>
-  <details id="guest-rules"><summary><span data-lang="el">Επιτρέπονται τα κατοικίδια ή το κάπνισμα;</span><span data-lang="en">Are pets or smoking allowed?</span></summary><div class="guest-answer"><p><span data-lang="el">Δεν επιτρέπονται τα κατοικίδια ούτε το κάπνισμα μέσα στο κατάλυμα.</span><span data-lang="en">Pets are not allowed, and smoking is not permitted indoors.</span></p></div></details>
-  <details id="guest-dates"><summary><span data-lang="el">Πού μπορώ να δω τη διαθεσιμότητα;</span><span data-lang="en">Where can I check availability?</span></summary><div class="guest-answer"><p><a href="#guest-availability"><span data-lang="el">Δείτε το ημερολόγιο του καταλύματος.</span><span data-lang="en">Check this property’s availability calendar.</span></a></p></div></details>
-  <details id="guest-area"><summary><span data-lang="el">Τι μπορώ να κάνω στην περιοχή;</span><span data-lang="en">What can I do nearby?</span></summary><div class="guest-answer"><p><a href="local-guide.html#things-to-do"><span data-lang="el">Βόλτες και μικρές εκδρομές</span><span data-lang="en">Walks and short trips</span></a> · <a href="local-guide.html"><span data-lang="el">Αξιοθέατα και παραλίες</span><span data-lang="en">Sights and beaches</span></a></p></div></details>
-<p class="guest-footer"><a class="guest-contact" href="https://wa.me/306906854686"><span data-lang="el">Άλλη ερώτηση; Μιλήστε μας στο WhatsApp</span><span data-lang="en">Another question? Message us on WhatsApp</span></a></p>
-</div>
-</section>
-
-</div></main><footer class="site-footer"><div class="container footer-inner"><div>© <span data-year=""></span> Isthmia.gr</div><div class="footer-links"><a href="tel:+306906854686"><span data-lang="el">Τηλέφωνο</span><span data-lang="en">Phone</span></a><a href="https://wa.me/306906854686">WhatsApp</a><a href="https://viber.me/306906854686">Viber</a><a href="https://t.me/+306906854686">Telegram</a></div></div></footer><script defer="" src="assets/site.js"></script><a aria-label="WhatsApp" class="floating-contact" href="https://wa.me/306906854686">WhatsApp ↗</a><script defer="" src="assets/availability.js"></script><dialog class="nest-viewer" aria-labelledby="nest-photo-caption">
-<div class="nest-controls">
-<button type="button" data-nest-close autofocus><span aria-hidden="true">× </span><span data-lang="el">Κλείσιμο</span><span data-lang="en">Close</span></button>
-<button type="button" data-nest-prev><span aria-hidden="true">‹ </span><span data-lang="el">Προηγούμενη</span><span data-lang="en">Previous</span></button>
-<button type="button" data-nest-next><span data-lang="el">Επόμενη</span><span data-lang="en">Next</span><span aria-hidden="true"> ›</span></button>
-</div>
-<figure><img alt=""/><figcaption id="nest-photo-caption" aria-live="polite"></figcaption></figure>
-</dialog>
-<script>
-(() => {
-  const gallery = document.querySelector('.nest-thumbs');
-  const dialog = document.querySelector('.nest-viewer');
-  if (!gallery || !dialog || typeof dialog.showModal !== 'function') return;
-  const photos = Array.from(gallery.querySelectorAll('[data-nest-photo]'));
-  const picture = dialog.querySelector('img');
-  const caption = dialog.querySelector('figcaption');
-  let current = 0;
-  let trigger;
-  function show(index) {
-    current = (index + photos.length) % photos.length;
-    const link = photos[current];
-    const label = document.documentElement.lang === 'en' ? link.dataset.captionEn : link.dataset.captionEl;
-    picture.src = link.href;
-    caption.textContent = label + ' · ' + (current + 1) + ' / ' + photos.length;
-  }
-  gallery.addEventListener('click', event => {
-    const link = event.target.closest('[data-nest-photo]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    trigger = link;
-    show(photos.indexOf(link));
-    dialog.showModal();
-  });
-  dialog.querySelector('[data-nest-close]').addEventListener('click', () => dialog.close());
-  dialog.querySelector('[data-nest-prev]').addEventListener('click', () => show(current - 1));
-  dialog.querySelector('[data-nest-next]').addEventListener('click', () => show(current + 1));
-  dialog.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      show(current + (event.key === 'ArrowRight' ? 1 : -1));
-    }
-  });
-  dialog.addEventListener('close', () => trigger?.focus({preventScroll: true}));
-})();
-</script>
+<link rel="stylesheet" href="ist4-style-a74164fd.css">
+<link rel="icon" href="ist4-favicon-1e0262b0.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ist4-inside-f1b478ea.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:site_name" content="Isthmia.gr">
+<meta property="og:url" content="https://www.isthmia.gr/isthmus-filoxenia.html">
+<meta property="og:title" content="Isthmus Filoxenia | Isthmia.gr">
+<meta property="og:description" content="Isthmus Filoxenia στην Ισθμία για έως 5 άτομα. Φωτογραφίες, παροχές και ημερολόγιο διαθεσιμότητας.">
+<meta property="og:image" content="https://www.isthmia.gr/ist4-filoxenia-garden.webp">
+<meta property="og:image:alt" content="Ο κήπος των καταλυμάτων στην Ισθμία">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.isthmia.gr/ist4-filoxenia-garden.webp">
+<script defer src="ist4-photos-527a3b00.js"></script>
+<script defer src="ist4-home-d5c8cdb3.js"></script>
+<script defer src="ist4-inside-08f830b8.js"></script>
+</head>
+<body data-page="isthmus-filoxenia" data-title="Isthmus Filoxenia">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 52 54"><g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M7 36V23a19 19 0 1 1 38 0v13M3 36q6-4 12 0t12 0t12 0t10 0M3 43q6-4 12 0t12 0t12 0t10 0M11 49q4-2 8 0t8 0t8 0t7 0"/><path d="M13 30h26M18 30a8 8 0 0 1 16 0M26 13v4M15 18l3 3m19-3-3 3"/></g></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="13.5" height="14" rx="3"/><path d="m15.5 10 6-4v12l-6-4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m0-17a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v2"/></symbol>
+<symbol id="size" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="m3 11 2.5-6h13l2.5 6m-18 0h18q1 0 1 2v5H2v-5q0-2 1-2m1 7v2h2v-2m12 0v2h2v-2M5 14.5h2m10 0h2"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6.6 6.6 0 0 1 8 0M12 20l.01-.01"/></symbol>
+<symbol id="cold" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10l3-1-1-4M18 19l-1-4 3-1M4 14l3 1-1 4m12-14-1 4 3 1"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m21 14-5-5L5 21"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol><symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 6v6l4 2"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M7 14h2m4 0h3m-9 3h2"/></symbol><symbol id="keys" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-3-3 3-3m-6 0 2-2"/></symbol><symbol id="cup" viewBox="0 0 24 24"><path d="M3 9h14v4a7 7 0 0 1-14 0ZM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2M2 21h18"/></symbol><symbol id="handset" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c0 2-3 2-5 1C9 19 5 15 3 8c-1-2-1-5 1-5Z"/></symbol><symbol id="bed" viewBox="0 0 24 24"><path d="M2 20V5m20 15v-7c0-2-2-3-4-3h-7v6M2 16h20"/><circle cx="6.5" cy="11" r="2.3"/></symbol><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol><symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></symbol><symbol id="cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol><symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5c0 5-4 9-9 9-1.6 0-3-.4-4.4-1L3 21l1.5-4.6A9 9 0 1 1 21 11.5Z"/><path d="M8 8q1 6 7 7l1-2-2-1-1 1q-2-1-2-2l.5-1.4L10 8Z"/></symbol><symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v14M6 11h12M2 15q1 6 10 7 8-1 10-7m-20 0 4 1m16-1-4 1"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol><symbol id="plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M2 3v18m20 0V3q-4 6 0 10"/></symbol><symbol id="waves" viewBox="0 0 24 24"><path d="M2 6q2 2 5 0t5 0 5 0 5 0M2 12q2 2 5 0t5 0 5 0 5 0M2 18q2 2 5 0t5 0 5 0 5 0"/></symbol></defs></svg>
+<header id="top">
+<div class="lim bar">
+<a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Isthmia.gr</a>
+<nav id="links">
+<a href="accommodations.html" data-en="Stays">Καταλύματα</a>
+<details id="more"><summary><span data-en="Explore">Εξερευνήστε</span><svg class="ic"><use href="#down"/></svg></summary>
+<div class="sub">
+<a href="canal-cruise.html" data-en="Canal cruises">Διάπλους του Ισθμού</a>
+<a href="local-guide.html" data-en="Sights & beaches">Αξιοθέατα και παραλίες</a>
+<a href="tastes.html" data-en="Food & coffee">Φαγητό και καφές</a>
+<a href="local-guide.html#things-to-do" data-en="Things to do">Δραστηριότητες</a>
+<a href="useful.html" data-en="Useful information">Χρήσιμες πληροφορίες</a></div></details>
+<a href="index.html#live"><svg class="ic"><use href="#video"/></svg>Live Cam</a>
+</nav>
+<div class="actions">
+<div class="languages" role="group" aria-label="Γλώσσα / Language"><button lang="el" aria-pressed="true" aria-label="Ελληνικά">ΕΛ</button><span></span><button lang="en" aria-pressed="false" aria-label="English">EN</button></div>
+<a class="pill top-cta" href="contact.html" data-en="Contact">Επικοινωνία</a>
+<button id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Μενού / Menu"><svg class="ic"><use href="#menu"/></svg></button>
+</div></div></header>
+<main><section class="lim property"><div class="crumbs"><a href="accommodations.html" class=""><span class="" data-en="Stays">Καταλύματα</span></a> <span>/</span> <span class="" data-en="Isthmia">Ισθμία</span></div>
+ <div class="staytitle"><h1>Isthmus Filoxenia</h1><p class="info"><svg class="ic" aria-hidden="true"><use href="#people"/></svg><span class="" data-en="Up to 5 guests">Έως 5 άτομα</span><svg class="ic" aria-hidden="true"><use href="#size"/></svg>75 m²</p></div>
+ <div class="row shortcut"><a href="#guest-availability" class="outline pill"><svg class="ic" aria-hidden="true"><use href="#calendar"/></svg><span class="" data-en="Calendar">Ημερολόγιο</span></a><a href="#nest-amenities-title" class="textlink"><span class="" data-en="Amenities">Παροχές</span></a></div>
+ <div class="staylayout"><div class="showroom">
+ <button class="house-img" data-house="filoxenia" aria-label="Φωτογραφίες / Photos · Isthmus Filoxenia"><img fetchpriority="high" src="ist4-filoxenia-bedroom-wood-frame.webp" alt="Isthmus Filoxenia"><span><svg class="ic" aria-hidden="true"><use href="#pic"/></svg>8 <span class="" data-en="photos">φωτογραφίες</span></span></button>
+ <div class="thumbs"><button data-house="filoxenia" data-i="1" aria-label="Δεύτερο υπνοδωμάτιο / Second bedroom"><img src="ist4-filoxenia-bedroom-black-frame.webp" alt=""></button><button data-house="filoxenia" data-i="2" aria-label="Κουζίνα και τραπεζαρία / Kitchen and dining area"><img src="ist4-filoxenia-kitchen.webp" alt=""></button><button data-house="filoxenia" data-i="3" aria-label="Καθιστικό / Living room"><img src="ist4-filoxenia-living-room.webp" alt=""></button><button data-house="filoxenia" data-i="4" aria-label="Βεράντα / Terrace"><img src="ist4-filoxenia-terrace.webp" alt=""><span>+4</span></button></div><div class="row picfoot"><a href="#nest-amenities-title" class="textlink"><span class="" data-en="Capacity and amenities">Χωρητικότητα και παροχές</span></a><a href="https://www.youtube.com/watch?v=8Kwv_LWxECs" class="textlink" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#video"/></svg><span class="" data-en="Watch on YouTube">Βίντεο στο YouTube</span></a></div></div><section id="guest-availability" class="calendar" data-prop="isthmus-filoxenia">
+ <div class="topcal"><h2 class="" data-en="Availability">Διαθεσιμότητα</h2><button type="button" class="reset" data-en="Reset">Επαναφορά</button></div>
+ <div class="calnav"><button type="button" data-move="-1" aria-label="Προηγούμενος μήνας / Previous month"><svg class="ic" aria-hidden="true"><use href="#down"/></svg></button><strong aria-live="polite"></strong><button type="button" data-move="1" aria-label="Επόμενος μήνας / Next month"><svg class="ic" aria-hidden="true"><use href="#down"/></svg></button></div>
+ <div class="days"></div>
+ <div class="leg"><span class="" data-en="Likely available">Πιθανώς διαθέσιμο</span><span class="" data-en="Unavailable">Κλειστό</span><span class="" data-en="Selected">Επιλογή</span></div>
+ <div class="inputs"><label><span class="" data-en="Check-in">Άφιξη</span><input type="date" id="arrival"></label><label><span class="" data-en="Check-out">Αναχώρηση</span><input type="date" id="departure"></label></div>
+ <div class="party"><label for="party"><span class="" data-en="Guests">Επισκέπτες</span></label><select id="party"><option >1</option><option selected>2</option><option >3</option><option >4</option><option >5</option></select><span id="nights"></span></div>
+ <div class="calstatus" role="status"></div>
+ <button type="button" id="request" class="pill dark" disabled><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><span class="" data-en="Request via WhatsApp">Αίτημα μέσω WhatsApp</span></button>
+ <div class="rescue" hidden><button type="button" class="textlink retry"><span class="" data-en="Retry">Νέα προσπάθεια</span></button>
+ <a href="contact.html?house=filoxenia#booking" class="textlink"><span class="" data-en="Ask us">Ρωτήστε μας</span></a></div>
+ <p class="footnote"><span class="" data-en="Your booking is subject to host confirmation.">Η κράτηση επιβεβαιώνεται από τον οικοδεσπότη.</span> <span id="stamp"></span></p>
+ </section></div></section><section class="amenband" id="nest-amenities-title"><div class="lim section"><div class="section-top"><h2 class="" data-en="At the house">Παροχές και διαμονή</h2><div class="amenities">
+<span><svg class="ic"><use href="#car"/></svg><span data-en="Private parking">Ιδιωτικό πάρκινγκ</span></span>
+<span><svg class="ic"><use href="#wifi"/></svg>Wi-Fi</span>
+<span><svg class="ic"><use href="#cold"/></svg><span data-en="Air conditioning">Κλιματισμός</span></span></div></div><div class="specgrid"><div class="spec"><svg class="ic" aria-hidden="true"><use href="#bed"/></svg><div><h3 class="" data-en="3 bedrooms">3 υπνοδωμάτια</h3><p class="" data-en="2 double beds and 1 single bed">2 διπλά και 1 μονό κρεβάτι</p></div></div><div class="spec"><svg class="ic" aria-hidden="true"><use href="#cup"/></svg><div><h3 class="" data-en="Kitchen">Κουζίνα</h3><p class="" data-en="Cooker, fridge, sandwich maker, kettle, Dolce Gusto machine and Nescafé.">Ηλεκτρική κουζίνα, ψυγείο, τοστιέρα, βραστήρας, Dolce Gusto και Nescafé.</p></div></div><div class="spec"><svg class="ic" aria-hidden="true"><use href="#time"/></svg><div><h3 class="" data-en="Check-in and check-out">Άφιξη και αναχώρηση</h3><p class="" data-en="Check in from 16:00 to 23:00 and check out by noon.">Άφιξη 16:00–23:00. Αναχώρηση έως τις 12:00.</p></div></div><div class="spec"><svg class="ic" aria-hidden="true"><use href="#keys"/></svg><div><h3 class="" data-en="House rules">Κανόνες σπιτιού</h3><p class="" data-en="Children aged 8 and over are welcome. No pets or indoor smoking.">Παιδιά από 8 ετών. Χωρίς κατοικίδια. Απαγορεύεται το κάπνισμα σε εσωτερικούς χώρους.</p></div></div></div></div></section><section class="faq lim section"><div><p class="label" data-en="Before you arrive">Πριν την άφιξη</p><h2 class="" data-en="Guest guide">Οδηγός επισκέπτη</h2><a href="https://wa.me/306906854686" class="textlink" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><span class="" data-en="Ask us on WhatsApp">Άλλη ερώτηση στο WhatsApp</span></a></div><div><details><summary><span class="" data-en="When can I check in?">Πότε μπορώ να κάνω check-in;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p class="" data-en="Check-in is from 16:00 to 23:00. Please message us if you expect a delay.">Η άφιξη γίνεται από τις 16:00 έως τις 23:00. Αν προβλέπετε καθυστέρηση, στείλτε μας μήνυμα.</p></details><details><summary><span class="" data-en="When is check-out?">Τι ώρα είναι η αναχώρηση;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p class="" data-en="Please check out by noon.">Η αναχώρηση γίνεται έως τις 12:00 το μεσημέρι.</p></details><details><summary><span class="" data-en="Is parking available?">Υπάρχει θέση στάθμευσης;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p class="" data-en="Yes, there is private parking. Contact us for access instructions.">Ναι, υπάρχει ιδιωτικός χώρος στάθμευσης. Γράψτε μας για οδηγίες πρόσβασης.</p></details><details><summary><span class="" data-en="How do I connect to Wi-Fi?">Πώς συνδέομαι στο Wi-Fi;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p class="" data-en="Ask your host for the Wi-Fi details.">Ζητήστε τα στοιχεία σύνδεσης από τον οικοδεσπότη.</p></details><details><summary><span class="" data-en="How many guests can stay?">Πόσα άτομα μπορούν να μείνουν;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p class="" data-en="Up to 5 guests. There are 2 double beds and 1 single bed.">Έως 5 άτομα. Υπάρχουν 2 διπλά και 1 μονό κρεβάτι.</p></details><details><summary><span class="" data-en="What’s in the kitchen?">Τι περιλαμβάνει η κουζίνα;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p class="" data-en="Cooker, fridge, sandwich maker, kettle, Dolce Gusto machine and Nescafé.">Ηλεκτρική κουζίνα, ψυγείο, τοστιέρα, βραστήρας, Dolce Gusto και Nescafé.</p></details><details><summary><span class="" data-en="Can children stay?">Από ποια ηλικία δέχεστε παιδιά;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p class="" data-en="We welcome children aged 8 and over.">Φιλοξενούμε παιδιά από 8 ετών.</p></details><details><summary><span class="" data-en="Are pets or smoking allowed?">Επιτρέπονται τα κατοικίδια ή το κάπνισμα;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p class="" data-en="Pets are not allowed. Smoking is not permitted indoors.">Τα κατοικίδια δεν επιτρέπονται. Απαγορεύεται το κάπνισμα μέσα στο κατάλυμα.</p></details><details><summary><span class="" data-en="How do I check dates?">Πού ελέγχω τη διαθεσιμότητα;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p><a href="#guest-availability" class="textlink"><span class="" data-en="Availability calendar">Ημερολόγιο διαθεσιμότητας</span></a></p></details><details><summary><span class="" data-en="What can I do nearby?">Τι μπορώ να κάνω στην περιοχή;</span><svg class="ic" aria-hidden="true"><use href="#down"/></svg></summary><p><a href="local-guide.html" class="textlink"><span class="" data-en="Sights and beaches">Αξιοθέατα και παραλίες</span></a> · <a href="local-guide.html#things-to-do" class="textlink"><span class="" data-en="Things to do">Δραστηριότητες</span></a></p></details></div></section></main>
+<footer id="contact"><div class="lim">
+<p class="label" data-en="Direct bookings">Απευθείας κράτηση</p>
+<h2 data-en="When would you like to visit?">Πότε θέλετε να έρθετε;</h2>
+<p class="brief" data-en="Send us your dates and number of guests for availability and a quote.">Στείλτε μας τις ημερομηνίες και τον αριθμό ατόμων για διαθεσιμότητα και τιμή.</p>
+<div class="contacts"><a class="pill cream" href="contact.html" data-en="Contact us">Επικοινωνία</a>
+<a href="https://wa.me/306906854686">WhatsApp</a><a href="https://viber.me/306906854686">Viber</a><a href="https://t.me/+306906854686">Telegram</a><a href="tel:+306906854686">+30 690 685 4686</a></div>
+<div class="footerpages"><a href="index.html" class=""><span class="" data-en="Home">Αρχική</span></a><a href="accommodations.html" class=""><span class="" data-en="Stays">Καταλύματα</span></a><a href="canal-cruise.html" class=""><span class="" data-en="Cruises">Διάπλους</span></a><a href="local-guide.html" class=""><span class="" data-en="Guide">Οδηγός</span></a><a href="tastes.html" class=""><span class="" data-en="Food">Γεύσεις</span></a><a href="useful.html" class=""><span class="" data-en="Useful numbers">Χρήσιμα</span></a><a href="contact.html" class=""><span class="" data-en="Contact">Επικοινωνία</span></a></div><div class="end"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Isthmia.gr</a><span data-en="Isthmia, Corinthia · Greece">Ισθμία Κορινθίας · Ελλάδα</span></div>
+</div></footer>
+<dialog id="gallery" aria-labelledby="galleryName"><div class="dlg"><div><strong id="galleryName"></strong><button class="dismiss" aria-label="Κλείσιμο / Close"><svg class="ic"><use href="#close"/></svg></button></div>
+<img id="photo" alt=""><p id="slideName"></p><div><button id="prev" data-en="Previous">Προηγούμενη</button><output></output><button id="next" data-en="Next">Επόμενη</button></div></div></dialog>
 </body></html>
