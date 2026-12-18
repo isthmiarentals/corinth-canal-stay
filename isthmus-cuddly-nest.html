@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="ist4-style-a74164fd.css">
 <link rel="icon" href="ist4-favicon-1e0262b0.svg" type="image/svg+xml">
 <link rel="stylesheet" href="ist4-inside-f1b478ea.css">
+<link rel="stylesheet" href="ist4-guests-3314088e.css">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_GR">
 <meta property="og:site_name" content="Isthmia.gr">
@@ -22,7 +23,7 @@
 <meta name="twitter:image" content="https://www.isthmia.gr/ist4-filoxenia-garden.webp">
 <script defer src="ist4-photos-527a3b00.js"></script>
 <script defer src="ist4-home-9bfc84e3.js"></script>
-<script defer src="ist4-inside-08f830b8.js"></script>
+<script defer src="ist4-inside-32773800.js"></script>
 </head>
 <body data-page="isthmus-cuddly-nest" data-title="Isthmus Cuddly Nest">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -68,7 +69,16 @@
  <div class="days"></div>
  <div class="leg"><span class="" data-en="Likely available">Πιθανώς διαθέσιμο</span><span class="" data-en="Unavailable">Κλειστό</span><span class="" data-en="Selected">Επιλογή</span></div>
  <div class="inputs"><label><span class="" data-en="Check-in">Άφιξη</span><input type="date" id="arrival"></label><label><span class="" data-en="Check-out">Αναχώρηση</span><input type="date" id="departure"></label></div>
- <div class="party"><label for="party"><span class="" data-en="Guests">Επισκέπτες</span></label><select id="party"><option >1</option><option selected>2</option><option >3</option></select><span id="nights"></span></div>
+ <fieldset class="guest-picker" aria-label="Σύνθεση επισκεπτών / Guest details">
+  <div class="guest-counts">
+   <div role="group" aria-labelledby="adults-label"><span class="guest-label" id="adults-label" data-en="Adults">Ενήλικες</span><div class="guest-stepper"><button type="button" data-guest="adults" data-delta="-1">−</button><output id="adults-count" aria-labelledby="adults-label">2</output><button type="button" data-guest="adults" data-delta="1">+</button></div></div>
+   <div role="group" aria-labelledby="children-label"><span class="guest-label" id="children-label" data-en="Children">Παιδιά</span><div class="guest-stepper"><button type="button" data-guest="children" data-delta="-1">−</button><output id="children-count" aria-labelledby="children-label">0</output><button type="button" data-guest="children" data-delta="1">+</button></div></div>
+  </div>
+  <p id="party-limit"></p>
+  <p id="child-age-hint" data-en="Enter each child’s age at check-out." hidden>Δηλώστε την ηλικία κάθε παιδιού κατά την αναχώρηση.</p>
+  <div id="child-ages" class="guest-ages" hidden></div>
+  <p id="child-age-needed" role="status" data-en="Select an age for each child to continue." hidden>Για να συνεχίσετε, επιλέξτε την ηλικία κάθε παιδιού.</p>
+ </fieldset><span id="nights"></span>
  <div class="calstatus" role="status"></div>
  <button type="button" id="request" class="pill dark" disabled><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><span class="" data-en="Request via WhatsApp">Αίτημα μέσω WhatsApp</span></button>
  <div class="rescue" hidden><button type="button" class="textlink retry"><span class="" data-en="Retry">Νέα προσπάθεια</span></button>

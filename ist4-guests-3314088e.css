@@ -1,0 +1,16 @@
+/* Compact guest selector for the availability cards. */
+.guest-picker{min-inline-size:0;margin:12px 0 0;padding:0;border:0}
+.guest-counts,.guest-ages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.guest-ages[hidden]{display:none}
+.guest-picker label,.guest-picker .guest-label{display:block;font-size:.88rem;font-weight:650}
+.guest-stepper{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;text-align:center;background:#f4f8f6;border:1px solid #b9ccc6;border-radius:8px;min-height:44px;margin-top:3px}
+.guest-stepper button{min-width:0;min-height:44px;color:#245a50;font-size:1.28rem;padding:0 2px;background:transparent;border:0;border-radius:8px}
+.guest-stepper button[aria-disabled=true]{opacity:.4;cursor:default}
+.guest-stepper button:focus-visible{outline:2px solid #3e8273;outline-offset:-2px}
+.guest-stepper output{min-width:1.5em;color:inherit;font-weight:700}
+.guest-ages{margin-top:7px}
+.guest-ages select{width:100%;margin:3px 0 0;padding:7px 4px;min-height:44px;font-size:.87rem}
+.guest-picker p{font-size:.82rem;margin:5px 0 0;line-height:1.4}
+#child-age-needed{color:#8f372f}
+#nights:not(:empty){display:block;font-size:.86rem;font-weight:650;margin-top:8px}
+@media(max-width:350px){.guest-ages{grid-template-columns:1fr}}
