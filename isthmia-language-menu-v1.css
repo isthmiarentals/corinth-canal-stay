@@ -1,0 +1,17 @@
+.lang-picker{position:relative;display:flex;align-items:center;gap:4px;line-height:1;z-index:5;flex:none}
+.lang-picker .lang-link,.lang-picker .lang-more summary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:28px;padding:0 3px;border-radius:4px;text-decoration:none;font-size:.87rem;font-weight:600;white-space:nowrap;color:inherit}
+.lang-picker .lang-link[aria-pressed=false]{opacity:.85}
+.lang-picker .lang-link[aria-pressed=true],.lang-picker [aria-current=page]{color:#ffe0a2;font-weight:700}
+.lang-picker .lang-more{position:relative;display:block}
+.lang-picker .lang-more summary{list-style:none;cursor:pointer;gap:2px}
+.lang-picker .lang-more summary::-webkit-details-marker{display:none}
+.lang-picker .lang-more summary::after{content:"";width:.32em;height:.32em;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-.1em) rotate(45deg);margin:0 2px}
+.lang-picker .lang-options{position:absolute;inset:auto 0 auto auto;top:calc(100% + 3px);min-width:148px;display:grid;gap:1px;padding:5px;border:1px solid #d5e0dc;border-radius:8px;background:#fff;color:#123f3d;box-shadow:0 8px 20px #123f3d26;z-index:12}
+.lang-picker .lang-more:not([open]) .lang-options{display:none}
+.lang-picker .lang-options a{display:flex;align-items:center;min-height:44px;padding:0 9px;border-radius:4px;color:#123f3d;font-size:.91rem;text-decoration:none}
+.lang-picker .lang-options a:hover,.lang-picker .lang-options a:focus-visible,.lang-picker .lang-options a[aria-current=page]{background:#e8f1ed;color:#123f3d}
+@media(max-width:375px){.lang-picker{gap:1px}.lang-picker .lang-link,.lang-picker .lang-more summary{min-width:24px;padding:0 2px;font-size:.8rem}}
+.topbar .legacy-picker{align-self:flex-start;margin-left:auto}
+.topbar .legacy-picker .lang-link,.topbar .legacy-picker .lang-more summary{min-height:30px}
+@media(max-width:700px){.topbar:has(.legacy-picker){flex-wrap:wrap;gap:4px 10px}.topbar:has(.legacy-picker) .nav{order:3;flex:0 0 100%;justify-content:center}}
+.page-hero h1{overflow-wrap:break-word}
