@@ -15,3 +15,15 @@
 .topbar .legacy-picker .lang-link,.topbar .legacy-picker .lang-more summary{min-height:30px}
 @media(max-width:700px){.topbar:has(.legacy-picker){flex-wrap:wrap;gap:4px 10px}.topbar:has(.legacy-picker) .nav{order:3;flex:0 0 100%;justify-content:center}}
 .page-hero h1{overflow-wrap:break-word}
+
+/* Centered transparent brand emblem supplied for the header. */
+header#top .brand > svg {
+  background: url("isthmia-logo-olive-v2.png") center / contain no-repeat;
+  flex-shrink: 0;
+}
+header#top .brand > svg > use { visibility: hidden; }
+header.topbar .brand > .logo {
+  background: url("isthmia-logo-olive-v2.png") center / contain no-repeat;
+  border-color: transparent;
+  color: transparent;
+}
