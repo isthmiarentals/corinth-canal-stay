@@ -3,7 +3,7 @@ name: Booking Calendar Sync
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '13,28,43,58 * * * *'
 
 permissions:
   contents: write
