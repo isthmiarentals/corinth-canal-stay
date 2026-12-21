@@ -1,5 +1,5 @@
 'use strict';
-const athensDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const athensDate=(date=new Date())=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
 const isoDay=date=>date.toISOString().slice(0,10);
 const parseDay=s=>new Date(s+'T12:00:00Z');
 const plus=(day,n)=>isoDay(new Date(+parseDay(day)+n*86400000));
@@ -57,7 +57,8 @@ function setupAvailability(){
  });
  ageFields.addEventListener('change',validateRequest);
  let today=athensDate(),limit=plus(today,365),month=today.slice(0,7)+'-01';
- let blocked=null,updated=0,pending=false,message='',stale=false;
+ let blocked=null,updated=0,pending=false,message='',stale=false,windowEnd=null;
+ const updateLimit=()=>{const rolling=plus(today,365);limit=windowEnd&&windowEnd<rolling?windowEnd:rolling};
  const MAX_FEED_AGE=3*60*60*1000;
  const active=()=>!!blocked&&Date.now()-updated<=MAX_FEED_AGE&&updated<=Date.now()+300000;
  const nextMonth=n=>{const d=parseDay(month);d.setUTCMonth(d.getUTCMonth()+n);return isoDay(d)};
@@ -126,7 +127,9 @@ function setupAvailability(){
    const stamp=Date.parse(record?.updated||data.updated);
    if(!Array.isArray(dates)||!dates.every(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))||!Number.isFinite(stamp)||record?.error||record?.ok===false)throw Error('format');
    if(stamp>Date.now()+300000||Date.now()-stamp>MAX_FEED_AGE){stale=true;throw Error('stale')}
-   updated=stamp;blocked=new Set(dates);
+   const publishedEnd=data.windowEnd;
+   if(publishedEnd!==undefined&&publishedEnd!==plus(athensDate(new Date(stamp)),365))throw Error('window');
+   windowEnd=publishedEnd??null;updateLimit();updated=stamp;blocked=new Set(dates);
   }catch{blocked=null;updated=0}
   finally{clearTimeout(timeout);pending=false;draw()}
  }
@@ -149,7 +152,7 @@ function setupAvailability(){
    pick('Παιδιά: ','Children: ')+children+(children?' ('+ageList+')':'')]);
  };
  function tick(){
-  if(today!==athensDate()){today=athensDate();limit=plus(today,365);if(month.slice(0,7)<today.slice(0,7))month=today.slice(0,7)+'-01'}
+  if(today!==athensDate()){today=athensDate();updateLimit();if(month.slice(0,7)<today.slice(0,7))month=today.slice(0,7)+'-01'}
   refresh();
  }
  document.addEventListener('langupdate',()=>{syncGuests();draw()});
