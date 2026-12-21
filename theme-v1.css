@@ -1,0 +1,26 @@
+#theme-switch{display:grid;place-items:center;border:1px solid #ffffff65;color:white;background:#08252466;border-radius:50%;width:36px;height:36px;flex:none;padding:0;cursor:pointer}
+#theme-switch:hover{background:#356663}
+#theme-switch svg{width:20px;height:20px}
+#theme-switch g,html[data-theme=dark] #theme-switch svg>path{display:none}
+html[data-theme=dark] #theme-switch g{display:block;color:#ffdfa0}
+@media(max-width:1250px){header .actions{gap:9px}header nav{gap:14px}}
+@media(min-width:891px) and (max-width:1130px){header .top-cta{display:none}header nav>.contact-in-menu{display:flex}}
+@media(max-width:500px){header .bar{width:95%}header .actions{gap:5px}header .brand{font-size:1.24rem;gap:3px}#theme-switch{width:32px;height:32px}}
+@media(max-width:375px){header#top .brand svg{display:none}}
+html[data-theme=dark]{color-scheme:dark;--paper:#0c1c20;--ink:#edf5f2;--line:#385356;--mute:#b8cfca;--muted:#b8cfca;--green:#91dfc6;--tint:#183337;--mist:#183337;--wash:#13282c}
+html[data-theme=dark] :is(header.solid,header.open,body[data-page^=isthmus] header,.topbar,footer){background:#092528}
+html[data-theme=dark] .intro:not(.plain){background-color:#102d31}
+html[data-theme=dark] :is(.pill:not(.outline),.days .chosen,.leg span:last-child:before){background:#ffdfa0;color:#122d2d}
+html[data-theme=dark] :is(.pill.dark,.pill:not(.outline):hover){background:#8adbc1;color:#092528}
+html[data-theme=dark] :is(#live,.calendar,.formgrid form,.card,.find,.jump,.lang-picker .lang-options,.guest-stepper,.calnav button){background:#162e32;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] :is(input,textarea,select){background:#0d2024;color:var(--ink);border-color:#587372}
+html[data-theme=dark] select{appearance:auto}
+html[data-theme=dark] :is(.info,.mount p,.crumbs,.crumbs a span,.spec p,.leg,.days>span,.calstatus,.place .km,.heading h2,.card h2,.card h3,.lang-picker .lang-options a){color:#c3dad5}
+html[data-theme=dark] :is(.amenities,.cap,.trips,.numbers,.place,.telrow,.guest-stepper) :is(.ic,button),html[data-theme=dark] :is(.faq,.formgrid,.trips) .label{color:#92d9c4}
+html[data-theme=dark] :is(.jump:hover,.outline:hover,.place:hover,.telrow:hover,.sub a:hover,.sub a[aria-current=page],.lang-picker .lang-options a:hover,.lang-picker .lang-options a[aria-current=page]){background:#275054;color:white}
+html[data-theme=dark] :is(.textlink:hover,.region a:hover,.faq summary:hover){color:#ffdfa0}
+html[data-theme=dark] :is(#formerror,#child-age-needed){color:#ffb6ad}
+html[data-theme=dark] .days .unknown{background:#203538;color:#a6b6b5}
+html[data-theme=dark] .booking-line .booking-rating{background:#203943;color:#fff}
+html[data-theme=dark] .booking-sparkles{color:#ffdc91}
+@media(max-width:890px){html[data-theme=dark] header nav{background:#092528}}
