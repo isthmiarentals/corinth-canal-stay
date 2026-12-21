@@ -5,8 +5,7 @@ on:
   schedule:
     - cron: '13,28,43,58 * * * *'
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: booking-calendar-sync
@@ -14,30 +13,41 @@ concurrency:
 
 jobs:
   sync-calendars:
+    permissions:
+      contents: write # Required only for the availability commit.
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Install calendar parser
-        run: pip install icalendar
+        run: |
+          python3 -m venv "$RUNNER_TEMP/booking-venv"
+          "$RUNNER_TEMP/booking-venv/bin/python" -m pip install --only-binary=:all: --require-hashes -r .github/workflows/booking-requirements.txt
 
       - name: Sync Booking calendars
         env:
           FILOXENIA: ${{ secrets.BOOKING_FILOXENIA_ICAL }}
           CUDDLY_NEST: ${{ secrets.BOOKING_CUDDLY_NEST_ICAL }}
         run: |
-          python3 - <<'PY'
+          "$RUNNER_TEMP/booking-venv/bin/python" - <<'PY'
           import os
           import json
           import urllib.request
           from datetime import datetime, timezone, timedelta
           from icalendar import Calendar
           from pathlib import Path
+          from zoneinfo import ZoneInfo
 
+          now = datetime.now(timezone.utc)
+          first_day = now.astimezone(ZoneInfo("Europe/Athens")).date()
+          end_exclusive = first_day + timedelta(days=365)
           result = {
-              "updated": datetime.now(timezone.utc).isoformat(),
+              "updated": now.isoformat(),
+              "windowEnd": end_exclusive.isoformat(),
               "properties": {}
           }
 
@@ -64,8 +74,10 @@ jobs:
                       if isinstance(end, datetime):
                           end = end.date()
 
-                      day = start
-                      while day < end:
+                      # Only publish nights inside the Athens booking window.
+                      day = max(start, first_day)
+                      stop = min(end, end_exclusive)
+                      while day < stop:
                           blocked.add(day.isoformat())
                           day += timedelta(days=1)
 
@@ -87,11 +99,13 @@ jobs:
           PY
 
       - name: Save availability
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/availability.json
           if ! git diff --cached --quiet; then
             git commit -m "Update Booking availability"
-            git push
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push
           fi
