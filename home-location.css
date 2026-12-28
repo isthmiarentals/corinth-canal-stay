@@ -1,0 +1,18 @@
+#where{padding:clamp(36px,5vw,72px) 0 0;background:var(--paper);color:var(--ink);text-align:center}
+#where h2{margin:0;font:normal clamp(1.7rem,3vw,2.7rem)/1.2 var(--serif);letter-spacing:.055em}
+#where a{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:10px 0 21px;font:600 .97rem/1.4 Arial,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:5px}
+#where a:hover{color:var(--green)}
+#where iframe{display:block;width:100%;height:clamp(330px,32vw,500px);border:0;background:var(--tint)}
+#contact{background:#103d3c;color:white;padding:clamp(30px,3vw,48px) 0}
+#contact h2{margin:14px 0;font-size:clamp(2rem,4vw,3.8rem)}
+#contact .brief{max-width:42em}
+#contact .contacts{margin:24px 0 30px}
+#contact .footerpages{padding:21px 0 0;border-top:1px solid #ffffff38}
+html[data-theme=dark] #contact{background:#092528}
+footer{padding:26px 0}footer .end{padding:0;border:0}
+.cam-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#ff4141;box-shadow:0 0 0 3px #ff41412b;animation:camBlink 1.6s ease-in-out infinite}
+@keyframes camBlink{50%{opacity:.22}}
+@media(prefers-reduced-motion:reduce){.cam-dot{animation:none}}
+@media(max-width:540px){.hero-live-shortcuts{flex-direction:column;align-items:flex-start}.hero .hero-live-link{min-height:37px}.hero{height:auto;min-height:clamp(600px,78svh,720px);padding-top:190px}}
+@media(min-width:541px){.hero{height:auto;min-height:clamp(586px,74svh,810px);padding-top:172px;padding-bottom:72px}.hero .lead{padding:0}}
+@media(min-width:541px) and (max-width:890px){.hero{padding-top:154px}}
